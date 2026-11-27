@@ -1,12 +1,9 @@
-# Terra 角色设计作业
+# Terra Character Studio
 
-[打开展页](https://sollschlosser-wq.github.io/terra-character-showcase/)
+地心失落生态探险角色作品集。使用定稿人物、伴生生物、道具与场景素材。
 
-当前页面使用示例角色「苔芽 MOSS」和配套试听素材，供前期确认展页结构。
-
-## 更新页面
-
-- 在 `index.html` 修改角色名称、介绍、章节和媒体路径。
-- 把角色图、视频封面、短片和音频放入 `assets/`。保留相对路径，方便从本地和 GitHub Pages 打开。
-- `style.css` 管理页面样式与动效，`showcase.js` 管理章节导航、造型切换和播放状态。
-- 本地可直接打开 `index.html`。将更新推送到 `main` 后，GitHub Pages 会从仓库根目录重新发布。
+- 修改正文和章节用 index.html，样式用 style.css，互动用 showcase.js。
+- assets/portrait.webp 是封面人像。视线使用 WebGL 对原图双眼区域作小幅像素偏移，关闭互动或减少动态效果时回到原位。更换头像后需重新校准眼睛位置。
+- 图片点击放大，Esc 关闭。音乐、更多穿搭与周边目前为筹备状态，上传真实作品后再接播放器或详情。
+- GitHub Pages 从 main 根目录发布。历史 MOSS 素材保留供版本回查，当前页面使用新角色素材。
+- 图片来自用户提供的第三课作业目录，保留源图中已有的 LibTV 标记。角色姓名未定，页面以项目名和“她”指代。
