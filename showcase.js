@@ -21,8 +21,10 @@ let target = [0, 0];
 let frame = 0;
 let render;
 function animate() {
-  current = current.map((value, index) => value + (target[index] - value) * 0.15);
+  current = current.map((value, index) => value + (target[index] - value) * 0.085);
   render?.(current);
+  document.querySelector('.hero-photo').style.setProperty('--look-x', `${current[0] * 2}px`);
+  document.querySelector('.hero-photo').style.setProperty('--look-y', `${current[1] * 1.2}px`);
   if (current.some((value, index) => Math.abs(value - target[index]) > 0.00001)) frame = requestAnimationFrame(animate);
   else frame = 0;
 }
@@ -51,14 +53,18 @@ function setupPortrait() {
   const vertex = 'attribute vec2 position; varying vec2 uv; void main(){uv=vec2((position.x+1.0)*0.5,(1.0-position.y)*0.5);gl_Position=vec4(position,0.0,1.0);}';
   const fragment = `precision highp float;
     varying vec2 uv; uniform sampler2D portrait; uniform vec2 gaze;
-    vec2 eye(vec2 point,vec2 center,vec2 radius){
-      vec2 local=(point-center)/radius;
-      float strength=pow(max(0.0,1.0-dot(local,local)),2.0);
-      return gaze*vec2(0.009,0.0038)*strength;
+    // A broad interior moves together; the lid margin remains anchored.
+    vec2 eye(vec2 point,vec2 center,vec2 radius,float tilt){
+      vec2 local=point-center;
+      local=vec2(local.x,local.y-tilt*local.x)/radius;
+      float lid=1.0-smoothstep(0.46,0.98,abs(local.y));
+      float corner=1.0-smoothstep(0.48,1.0,abs(local.x));
+      float globe=1.0-0.12*dot(local,local);
+      return gaze*vec2(0.0050,0.0014)*lid*corner*max(0.0,globe);
     }
     void main(){
-      vec2 offset=eye(uv,vec2(0.461,0.378),vec2(0.070,0.025));
-      offset+=eye(uv,vec2(0.827,0.420),vec2(0.069,0.024));
+      vec2 offset=eye(uv,vec2(0.463,0.381),vec2(0.078,0.018),0.17);
+      offset+=eye(uv,vec2(0.831,0.422),vec2(0.070,0.017),0.12);
       gl_FragColor=texture2D(portrait,uv-offset);
     }`;
   function shader(type, source) {
@@ -103,7 +109,47 @@ function setupPortrait() {
 function fallback() {
   canvas.classList.remove('ready');
   toggle.hidden = true;
-  document.querySelector('#gaze-hint').textContent = '地心失落生态探险 / 人物定稿';
+  document.querySelector('#gaze-hint').textContent = '留在有光的地方';
 }
 canvas.addEventListener('webglcontextlost', fallback);
 try { setupPortrait(); } catch { fallback(); }
+
+// One shared player keeps the personal track and ambient controls synchronized.
+const song = document.querySelector('#theme-song');
+const musicToggle = document.querySelector('#music-toggle');
+const musicLabel = document.querySelector('#music-label');
+let awaitingGesture = true;
+let userPaused = false;
+song.volume = 0.38;
+function syncMusic() {
+  const playing = !song.paused;
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.setAttribute('aria-label', playing ? '暂停背景音乐' : '播放背景音乐');
+  musicToggle.classList.toggle('playing', playing);
+  musicLabel.textContent = playing ? '她的歌，正在播放' : '听见她的歌';
+}
+async function startMusic() {
+  try {
+    await song.play();
+    awaitingGesture = false;
+  } catch {
+    // Leave a visible play control when the browser requires a gesture.
+    syncMusic();
+  }
+}
+musicToggle.addEventListener('click', () => {
+  awaitingGesture = false;
+  if (song.paused) { userPaused = false; startMusic(); }
+  else { userPaused = true; song.pause(); }
+});
+song.addEventListener('play', () => { awaitingGesture = false; userPaused = false; syncMusic(); });
+song.addEventListener('pause', () => { if (!song.ended) userPaused = true; syncMusic(); });
+song.addEventListener('error', () => { musicLabel.textContent = '歌曲暂未加载，请重试'; });
+function firstInteraction(event) {
+  if (!awaitingGesture || userPaused || event.target.closest('#music-toggle, audio')) return;
+  if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
+  startMusic();
+}
+document.addEventListener('click', firstInteraction);
+document.addEventListener('keydown', firstInteraction);
+startMusic();
