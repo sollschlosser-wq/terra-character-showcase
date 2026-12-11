@@ -95,10 +95,15 @@ song.addEventListener('play', () => { awaitingGesture = false; userPaused = fals
 song.addEventListener('pause', () => { if (!song.ended) userPaused = true; syncMusic(); });
 song.addEventListener('error', () => { musicLabel.textContent = '歌曲暂未加载，请重试'; });
 function firstInteraction(event) {
-  if (!awaitingGesture || userPaused || event.target.closest('#music-toggle, audio')) return;
+  if (!awaitingGesture || userPaused || event.target.closest('#music-toggle, audio, video, a[href="wardrobe.html"]')) return;
   if (event.type === 'keydown' && !['Enter', ' '].includes(event.key)) return;
   startMusic();
 }
 document.addEventListener('click', firstInteraction);
 document.addEventListener('keydown', firstInteraction);
 startMusic();
+
+// A stage performance takes over the soundtrack until the visitor starts music again.
+const danceVideo = document.querySelector('#dance-video');
+song.addEventListener('play', () => { if (danceVideo && !danceVideo.paused) danceVideo.pause(); });
+danceVideo?.addEventListener('play', () => { awaitingGesture = false; song.pause(); });
