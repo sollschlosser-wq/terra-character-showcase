@@ -133,6 +133,3 @@ lightbox.addEventListener('click', event => {
   const rect = lightbox.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
 });
-document.querySelector('#dance').addEventListener('toggle', event => {
-  if (!event.target.open) document.querySelector('#dance-video').pause();
-});
