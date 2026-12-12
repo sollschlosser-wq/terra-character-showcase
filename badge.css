@@ -1,0 +1,27 @@
+#credential { position:absolute; inset:0; pointer-events:none; user-select:none }
+#credential canvas { display:block; width:100%; height:100%; filter:drop-shadow(5px 12px 10px #0c03086b) }
+#credential button {
+  position:absolute; top:0; left:50%; padding:0; border:0; border-radius:5% / 3%;
+  pointer-events:auto; touch-action:none; cursor:grab; background:transparent;
+  -webkit-touch-callout:none;
+}
+#credential button:active { cursor:grabbing }
+#credential button:focus-visible { outline:2px solid #f2c2b1; outline-offset:5px }
+#credential:not(.ready) button { background:url(assets/badge/front.webp) center/100% 100%; box-shadow:4px 12px 20px #0006 }
+#credential:not(.ready) button[aria-pressed=true] { background-image:url(assets/badge/back.webp) }
+#credential:not(.ready) .strap {
+  position:absolute; left:50%; top:0; transform-origin:50% 0;
+  background:repeating-linear-gradient(45deg,#211e22 0 2px,#100e11 2px 4px);
+}
+.world-cover { min-height:0; height:100dvh }
+.world-cover .cover-shade { display:none }
+.world-cover :is(.cover-art,.cover-video) { object-position:50% 41% }
+@media (min-aspect-ratio:1/1) {
+  .world-cover .cover-media { left:-15% }
+  .world-cover :is(.cover-art,.cover-video) { object-position:50% 40% }
+}
+.world-cover #gaze {
+  pointer-events:none;
+  transition:opacity .28s ease;
+  transform:translateY(var(--glance-y,0px)) scale(1.014);
+}

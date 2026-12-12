@@ -1,18 +1,4 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const cover = document.querySelector('.world-cover');
-const coverVideo = document.querySelector('#cover-video');
-let coverVisible = true;
-function syncCoverVideo() {
-  if (!coverVideo) return;
-  if (coverVisible && !reducedMotion.matches && !document.hidden) {
-    coverVideo.play().then(() => { if (coverVisible && !reducedMotion.matches && !document.hidden) cover.classList.add('is-video-ready'); else coverVideo.pause(); }).catch(() => cover.classList.remove('is-video-ready'));
-  } else { coverVideo.pause(); cover.classList.remove('is-video-ready'); }
-}
-new IntersectionObserver(entries => { coverVisible = entries[0].isIntersecting; syncCoverVideo(); }).observe(cover);
-document.addEventListener('visibilitychange', syncCoverVideo);
-reducedMotion.addEventListener('change', syncCoverVideo);
-syncCoverVideo();
-
 const storyFrames = [
   { src:'assets/story/scene-01-corridor.webp', title:'07号管廊', alt:'地下管廊里，钟澈循着翠绿尾光走向暗处' },
   { src:'assets/story/scene-02-doorway.webp', title:'检修门的另一面', alt:'钢铁检修门背后，展开幽光母湖与浮空石岛' },
