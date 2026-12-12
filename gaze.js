@@ -16,22 +16,30 @@ let request = 0;
 let last = 0;
 let pendingFrame = center;
 let shownFrame = -1;
-let loading = false;
+const landscape = matchMedia('(min-aspect-ratio:1/1)');
+let loading;
+let loaded;
 
 // A local blob allows frame seeking even on servers without byte ranges.
-async function loadClip() {
-  loading = true;
+async function loadClip(path) {
+  loading?.abort();
+  const controller = new AbortController();
+  loading = controller;
   try {
-    const response = await fetch('assets/portrait-glance.mp4');
+    const response = await fetch(path, {signal:controller.signal});
     if (!response.ok) throw new Error('Portrait video HTTP ' + response.status);
-    const url = URL.createObjectURL(await response.blob());
+    const blob = await response.blob();
+    if (controller.signal.aborted) return;
+    const url = URL.createObjectURL(blob);
+    loaded = path;
+    shownFrame = -1;
     video.preload = 'auto';
     video.src = url;
     video.addEventListener('loadeddata', () => URL.revokeObjectURL(url), {once:true});
   } catch (error) {
-    console.warn('使用静态肖像', error);
+    if (!controller.signal.aborted) console.warn('使用静态肖像', error);
   } finally {
-    loading = false;
+    if (loading === controller) loading = null;
   }
 }
 
@@ -90,8 +98,9 @@ function sync() {
     video.style.removeProperty('--glance-y');
     return;
   }
-  if (!video.hasAttribute('src')) {
-    if (!loading) loadClip();
+  const path = landscape.matches ? 'assets/portrait-wide.mp4' : 'assets/portrait-tall.mp4';
+  if (loaded !== path) {
+    if (!loading) loadClip(path);
   } else if (video.readyState >= 2 && shownFrame === center && !video.seeking) {
     cover.classList.add('is-video-ready');
   }
@@ -112,6 +121,12 @@ cover.addEventListener('pointercancel', reset);
 window.addEventListener('blur', reset);
 document.addEventListener('visibilitychange', sync);
 reduced.addEventListener('change', sync);
+landscape.addEventListener('change', () => {
+  loading?.abort();
+  loading = null;
+  cover.classList.remove('is-video-ready');
+  sync();
+});
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   sync();

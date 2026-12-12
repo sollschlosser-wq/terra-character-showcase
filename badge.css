@@ -17,7 +17,7 @@
 .world-cover .cover-shade { display:none }
 .world-cover :is(.cover-art,.cover-video) { object-position:50% 41% }
 @media (min-aspect-ratio:1/1) {
-  .world-cover .cover-media { left:-24% }
+  .world-cover .cover-media { left:-15% }
   .world-cover :is(.cover-art,.cover-video) { object-position:50% 40% }
 }
 .world-cover #gaze {
