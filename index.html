@@ -5,17 +5,16 @@
   <meta name="theme-color" content="#171413">
   <meta name="description" content="《借形 · 07号节点》——一名巡检员，一只异界生灵，一座建立在活体之上的城市。">
   <title>借形 · 07号节点</title>
-  <link rel="stylesheet" href="fonts.css?v=liquid-01">
-  <link rel="stylesheet" href="world.css?v=profiles-1">
+  <link rel="stylesheet" href="fonts.css?v=inline-1">
+  <link rel="stylesheet" href="world.css?v=inline-1">
   <link rel="stylesheet" href="scene-audio.css?v=cinema-01">
   <script src="scene-audio.js?v=cinema-01" defer></script>
-  <script src="liquid.js?v=liquid-01" defer></script>
-  <script src="world.js?v=profiles-1" defer></script>
-  <script src="scene-orbit.js?v=liquid-01" defer></script>
+  <script src="liquid.js?v=inline-1" defer></script>
+  <script src="world.js?v=inline-1" defer></script>
+  <script src="wardrobe.js?v=inline-1" defer></script>
 </head>
 <body data-audio-scene="lake">
   <a class="skip" href="#prologue">跳到故事</a>
-  <header class="world-header"><a class="brand" href="#cover" aria-label="Terra，返回首页">TERRA</a><nav aria-label="主导航"><a href="#prologue">故事</a><a href="#atlas">世界</a><a href="#characters">人物</a><a href="#wardrobe">衣橱</a></nav></header>
   <main>
     <section class="world-cover is-portrait" id="cover" data-score-scene="lake" aria-labelledby="cover-title">
       <div class="cover-media">
@@ -28,22 +27,15 @@
     <section id="entry" aria-label="钟澈入场" data-score-scene="altar">
         <video id="entrance" width="1920" height="1080" muted playsinline loop disablepictureinpicture preload="none" poster="assets/story/entrance.webp" src="assets/story/entrance.mp4" aria-label="钟澈穿过遗迹，走向母湖"></video>
     </section>
-    <section class="world-section story-section" id="prologue" data-score-scene="altar" aria-labelledby="story-title">
-      <div class="story-intro"><h2 id="story-title">墙后，传来心跳。</h2><p>一次管廊事故，异界组织接入了钟澈的肺循环。为了找回自己的身体，她追随一只尾尖发光的生灵，走进检修门背后的母湖。那里沉睡着的，正是支撑这座城市的秘密。</p></div>
+    <section class="story-section" id="prologue" data-score-scene="altar" aria-labelledby="story-title">
       <div class="film-gallery" id="film">
+      <div class="story-intro"><h2 id="story-title">墙后，传来心跳。</h2><p>一次管廊事故，异界组织接入了钟澈的肺循环。为了找回自己的身体，她追随一只尾尖发光的生灵，走进检修门背后的母湖。那里沉睡着的，正是支撑这座城市的秘密。</p></div>
         <div class="frame-stage"><button class="film-zoom" type="button" data-image="assets/story/scene-01-corridor.webp" data-title="07号管廊" aria-label="放大查看07号管廊"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
-        <button class="film-image" type="button" id="story-image" aria-label="下一张场景图" title="左键下一张，右键上一张"><img id="story-art" src="assets/story/scene-01-corridor.webp" width="1920" height="1080" loading="lazy" alt="地下管廊里，钟澈循着翠绿尾光走向暗处"></button></div><div class="film-controls"><div class="film-tabs" role="group" aria-label="故事画面"><button type="button" data-frame="0" aria-pressed="true">异响</button><button type="button" data-frame="1" aria-pressed="false">越界</button><button type="button" data-frame="2" aria-pressed="false">分离</button><button type="button" data-frame="3" aria-pressed="false">抉择</button></div><p id="frame-caption" role="status">07号管廊</p></div></div>
+        <button class="film-image" type="button" id="story-image" aria-label="下一张场景图" title="左键下一张，右键上一张"><img id="story-art" data-focus="58" src="assets/story/scene-01-corridor.webp" width="1920" height="1080" loading="lazy" alt="地下管廊里，钟澈循着翠绿尾光走向暗处"></button></div><div class="film-controls"><div class="film-tabs" role="group" aria-label="故事画面"><button type="button" data-frame="0" aria-pressed="true">异响</button><button type="button" data-frame="1" aria-pressed="false">越界</button><button type="button" data-frame="2" aria-pressed="false">分离</button><button type="button" data-frame="3" aria-pressed="false">抉择</button></div><p id="frame-caption" role="status">07号管廊</p></div></div>
     </section>
     <section class="world-section atlas-section" id="atlas" aria-labelledby="atlas-title" data-score-scene="lake">
       <div class="section-heading"><h2 id="atlas-title">表里之间</h2><a class="text-link" href="https://sollschlosser-wq.github.io/subterranean-lost-ecology/" target="_blank" rel="noopener">试玩《地心失落生态探险》<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg><span class="sr-only">（新标签页）</span></a></div>
       <div class="atlas-layout">
-        <div class="orbit-block">
-          <div class="orbit-viewer" id="scene-orbit" role="region" aria-label="母湖场景，横向拖动旋转视角">
-            <video id="orbit-video" muted playsinline preload="none" poster="assets/merch/scene-poster.webp" data-src="assets/merch/scene-orbit.mp4" disablepictureinpicture aria-hidden="true"></video>
-            <p class="orbit-status" id="orbit-status" role="status">左右拖动，环绕观看</p>
-          </div>
-          <div class="orbit-controls"><button type="button" id="orbit-left" aria-label="向左旋转场景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><label class="sr-only" for="orbit-angle">场景观看角度</label><input id="orbit-angle" type="range" min="0" max="359" step="1" value="0" aria-valuetext="0度"><button type="button" id="orbit-right" aria-label="向右旋转场景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><button type="button" id="orbit-reset">复位</button></div>
-        </div>
         <div class="atlas-guide">
           <div class="place-options" role="group" aria-label="世界片段">
             <button type="button" data-place="lake" aria-pressed="true">母湖</button>
@@ -65,7 +57,52 @@
       </div>
       <details class="design-archive" id="design-archive"><summary>造型与器物</summary><div class="archive-grid"><button type="button" data-image="assets/views.webp" data-title="钟澈 · 造型设定"><img src="assets/views.webp" loading="lazy" alt="钟澈正背视图与面部设定"><span>钟澈</span></button><button type="button" data-image="assets/staff.webp" data-title="黑曜赤瞳寻脉杖"><img src="assets/staff.webp" loading="lazy" alt="黑曜赤瞳寻脉杖及暗红环核"><span>寻脉杖</span></button></div></details>
     </section>
-    <section class="beyond-section" id="wardrobe" data-score-scene="wardrobe" aria-labelledby="wardrobe-title"><div class="world-section beyond-grid"><div><h2 id="wardrobe-title">她的另一面</h2><p>换衣服、听歌、练舞。<br>事故之前，她也有自己的普通日常。</p><a class="text-link" href="wardrobe.html">进入衣橱 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><div class="dance-archive" id="dance"><video id="dance-video" poster="assets/dance-poster.webp" width="720" height="1246" controls playsinline preload="none" aria-label="钟澈练舞影像"><source src="assets/zhongche-dance.mp4" type="video/mp4"></video></div><a class="wardrobe-preview" href="wardrobe.html" aria-label="进入钟澈的衣橱"><img src="assets/wardrobe/look-03-full.webp" width="1000" height="1778" loading="lazy" alt="钟澈的黑裙造型"></a></div></section>
+    <section id="wardrobe" aria-labelledby="room-title" data-score-scene="wardrobe">
+      <div class="dressing-room">
+    <section class="room-story">
+<h2 id="room-title">她的衣橱</h2>
+      <div class="look-story" aria-live="polite" aria-atomic="true">
+        <p class="look-index" id="look-index">LOOK 01 <span> / 06</span></p>
+        <h3 id="look-title">白裙造型</h3>
+        <p id="look-description">事故前最后一个休假午后：白色短裙上盛开一朵花，那时她还不必遮挡左臂。</p>
+        <ul class="look-details" id="look-details"><li>花朵刺绣</li><li>白色短裙</li><li>休假日常</li></ul>
+      </div>
+      <button class="text-action" id="open-views" type="button">查看设定图 <span aria-hidden="true">↗</span></button>
+    </section>
+
+    <section class="fitting-area" aria-label="当前造型预览" aria-busy="false">
+      <div class="mirror-frame">
+        <button class="portrait-button" id="open-portrait" aria-label="放大白裙造型全身造型" type="button">
+          <img id="look-portrait" src="assets/wardrobe/look-01-full.webp" alt="钟澈穿着绣花白色短裙的全身造型" width="1000" height="1778" loading="lazy">
+        </button>
+      </div>
+      <div class="fitting-navigation">
+        <button id="previous-look" type="button" aria-label="上一套造型">←</button>
+        <p><span id="current-number">01</span><span class="number-line" aria-hidden="true"></span><span>06</span></p>
+        <button id="next-look" type="button" aria-label="下一套造型">→</button>
+      </div>
+      <p class="image-status" id="image-status" role="status"></p>
+    </section>
+
+    <section class="look-collection" aria-label="六套造型">
+      <div class="looks" id="looks" role="group" aria-label="选择整套造型">
+        <button class="look-option" type="button" data-look="0" aria-label="白裙造型" aria-pressed="true"><img src="assets/wardrobe/look-01-thumb.webp" alt="" width="48" height="64"><span><small>01 / BLOOM</small><strong>白裙造型</strong></span><i aria-hidden="true">↗</i></button>
+        <button class="look-option" type="button" data-look="1" aria-label="Miu Miu 千金" aria-pressed="false"><img src="assets/wardrobe/look-02-thumb.webp" alt="" width="48" height="64"><span><small>02 / EVERYDAY</small><strong>Miu Miu 千金</strong></span><i aria-hidden="true">↗</i></button>
+        <button class="look-option" type="button" data-look="2" aria-label="黑裙冷艳" aria-pressed="false"><img src="assets/wardrobe/look-03-thumb.webp" alt="" width="48" height="64"><span><small>03 / NOCTURNE</small><strong>黑裙冷艳</strong></span><i aria-hidden="true">↗</i></button>
+        <button class="look-option" type="button" data-look="3" aria-label="酷飒皮衣" aria-pressed="false"><img src="assets/wardrobe/look-04-thumb.webp" alt="" width="48" height="64"><span><small>04 / UNTAMED</small><strong>酷飒皮衣</strong></span><i aria-hidden="true">↗</i></button>
+        <button class="look-option" type="button" data-look="4" aria-label="温柔淑女" aria-pressed="false"><img src="assets/wardrobe/look-05-thumb.webp" alt="" width="48" height="64"><span><small>05 / SOFT BLUE</small><strong>温柔淑女</strong></span><i aria-hidden="true">↗</i></button>
+        <button class="look-option" type="button" data-look="5" aria-label="温婉仙气" aria-pressed="false"><img src="assets/wardrobe/look-06-thumb.webp" alt="" width="48" height="64"><span><small>06 / REVERIE</small><strong>温婉仙气</strong></span><i aria-hidden="true">↗</i></button>
+      </div>
+    </section>
+      </div>
+    </section>
+    <section class="world-section motion-reel" aria-labelledby="reel-title" data-score-scene="wardrobe">
+      <h2 id="reel-title">她的另一面</h2>
+      <div class="reels">
+        <video id="change-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/wardrobe/change.webp" src="assets/wardrobe/change.mp4" aria-label="钟澈变装影像"></video>
+        <video id="dance-video" poster="assets/dance-poster.webp" width="720" height="1246" controls playsinline preload="none" aria-label="钟澈练舞影像"><source src="assets/zhongche-dance.mp4" type="video/mp4"></video>
+      </div>
+    </section>
     <section class="world-section merch-section" id="merch" data-score-scene="temple" aria-labelledby="merch-title">
       <div class="section-heading"><h2 id="merch-title">带走一片双界</h2></div>
       <div class="merch-collection">
@@ -79,5 +116,10 @@
   <details class="sound-menu"><summary aria-label="音乐设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span class="sr-only">音乐设置</span></summary><aside class="sound-dock" aria-label="场景配乐"><button type="button" id="audio-toggle" aria-pressed="false">开启声音</button><div><label class="sr-only" for="score-mode">选择场景配乐</label><select id="score-mode"><option value="auto">跟随场景</option><option value="lake">母湖 · 潮汐微光</option><option value="altar">石坛 · 地脉之下</option><option value="temple">神殿 · 林间回声</option><option value="wardrobe">衣橱 · 表界私语</option><option value="song">角色曲 · Stay Where the Light Is</option></select><span id="score-status" role="status">声音关闭 · 母湖 · 潮汐微光</span></div></aside></details>
   <audio id="scene-audio-a" loop preload="none"></audio><audio id="scene-audio-b" loop preload="none"></audio>
   <dialog id="lightbox" aria-labelledby="lightbox-title"><div><h2 id="lightbox-title">设定档案</h2><button type="button" id="close-lightbox" autofocus>关闭 ×</button></div><img alt=""></dialog>
+  <dialog class="image-dialog" id="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><h2 id="dialog-title">黑裙冷艳 · 正背视图与面部设定</h2><button id="close-dialog" type="button" autofocus>关闭 <span aria-hidden="true">×</span></button></div>
+    <img id="dialog-image" alt="">
+    <p id="dialog-status" role="status"></p>
+  </dialog>
 </body>
 </html>

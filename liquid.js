@@ -63,7 +63,7 @@ function liquidRenderer(canvas) {
     varying vec2 uv;
     uniform sampler2D beforeTex, afterTex;
     uniform vec2 crop0, crop1;
-    uniform float t, aspect;
+    uniform float t, aspect, focus0, focus1;
     void main() {
       vec2 p = (uv - .5) * vec2(aspect, 1.);
       float phase = 5.0 * t;
@@ -77,8 +77,8 @@ function liquidRenderer(canvas) {
       vec2 offset = flow * vec2(1. / aspect, 1.) * .048 * swell;
       vec2 edge = 4. * uv * (1. - uv);
       vec2 pos = (uv - .5) * (1. - .055 * swell);
-      vec3 a = texture2D(beforeTex, .5 + (pos + offset * edge) * crop0).rgb;
-      vec3 b = texture2D(afterTex, .5 + (pos - offset * edge) * crop1).rgb;
+      vec3 a = texture2D(beforeTex, .5 + (pos + offset * edge) * crop0 + vec2(focus0, 0.)).rgb;
+      vec3 b = texture2D(afterTex, .5 + (pos - offset * edge) * crop1 + vec2(focus1, 0.)).rgb;
       gl_FragColor = vec4(mix(a, b, blend), 1.);
     }`);
   gl.linkProgram(program);
@@ -110,6 +110,8 @@ function liquidRenderer(canvas) {
       gl.bindTexture(gl.TEXTURE_2D, textures[i]);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
       const fit = aspect * image.naturalHeight / image.naturalWidth;
+      const focus = aspect < 1 ? Number(image.dataset.focus || 50) / 100 : .5;
+      gl.uniform1f(uniform('focus' + i), (focus - .5) * Math.max(0, 1 - fit));
       gl.uniform2f(uniform('crop' + i), Math.min(1, fit), Math.min(1, 1 / fit));
     });
     return progress => {

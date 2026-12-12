@@ -52,15 +52,46 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: .25 }).observe(entrance);
 document.addEventListener('visibilitychange', syncEntrance);
 reducedMotion.addEventListener('change', syncEntrance);
-frameButtons.forEach(button => button.addEventListener('click', () => {
+// Native scrolling pins each stage only for its own track. Buttons move to the
+// corresponding position, so the next wheel or touch gesture continues from it.
+function scrollSequence(track, stage, count, render) {
+  let last = -1;
+  function update() {
+    const rect = track.getBoundingClientRect();
+    const range = rect.height - stage.offsetHeight;
+    if (range <= 0 || rect.bottom <= 0 || rect.top >= innerHeight) return;
+    const index = Math.max(0, Math.min(count - 1, Math.round(-rect.top / range * (count - 1))));
+    if (index !== last) {
+      last = index;
+      render(index);
+    }
+  }
+  addEventListener('scroll', update, { passive:true });
+  addEventListener('resize', update);
+  update();
+  return index => {
+    const rect = track.getBoundingClientRect();
+    last = index;
+    scrollTo({top:scrollY + rect.top + (rect.height - stage.offsetHeight) * index / (count - 1), behavior:'instant'});
+    render(index);
+  };
+}
+const jumpFrame = scrollSequence(document.querySelector('#prologue'), document.querySelector('#film'), frameButtons.length, index => {
+  if (index !== requestedFrame) showFrame(frameButtons[index]);
+});
+frameButtons.forEach((button,i) => button.addEventListener('click', () => jumpFrame(i)));
+function showFrame(button) {
   requestedFrame = Number(button.dataset.frame);
   const frame = storyFrames[requestedFrame];
   const request = ++frameRevision;
   storyImage.setAttribute('aria-busy','true');
   const image = new Image();
+  image.dataset.focus = requestedFrame === 0 ? '58' : '50';
   image.onload = () => {
     if (request !== frameRevision) return;
-    if (storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
+    const rect = storyImage.getBoundingClientRect();
+    if (Math.abs(rect.top) < 2 && storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
+    storyArt.dataset.focus = image.dataset.focus;
     storyArt.src = frame.src; storyArt.alt = frame.alt;
     zoomFrame.dataset.image = frame.src; zoomFrame.dataset.title = frame.title;
     zoomFrame.setAttribute('aria-label',`放大查看${frame.title}`);
@@ -70,7 +101,7 @@ frameButtons.forEach(button => button.addEventListener('click', () => {
   };
   image.onerror = () => { if (request === frameRevision) { requestedFrame = frameButtons.findIndex(item => item.getAttribute('aria-pressed') === 'true'); storyImage.setAttribute('aria-busy','false'); document.querySelector('#frame-caption').textContent = '画面未加载，请再次选择'; } };
   image.src = frame.src;
-}));
+}
 
 const places = {
   lake: { kicker: 'THE THRESHOLD & MOTHER LAKE', title: '城市之下，另一种呼吸。', copy: '现代管廊的背面，叠置着母湖的支流。人类与里界生灵共享同一座坐标，却无法独自离开各自的生境。', law: '生命不能无条件离开自己的生境；跨界需要兼容的共生支持。', image: 'assets/world/mother-lake.webp', alt: '幽光母湖与浮空石岛' },
@@ -133,3 +164,8 @@ lightbox.addEventListener('click', event => {
   const rect = lightbox.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) lightbox.close();
 });
+
+const reels = document.querySelectorAll('.reels video');
+reels.forEach(video => video.addEventListener('play', () => {
+  reels.forEach(other => { if (other !== video) other.pause(); });
+}));

@@ -15,7 +15,7 @@ const status = document.querySelector('#image-status');
 const dialog = document.querySelector('#image-dialog');
 const dialogImage = document.querySelector('#dialog-image');
 const dialogStatus = document.querySelector('#dialog-status');
-let current = 2;
+let current = 0;
 let pendingIndex = current;
 let selectionRequest = 0;
 let dialogRequest = 0;
@@ -62,18 +62,22 @@ async function selectLook(index) {
   }
 }
 
-options.forEach(option => option.addEventListener('click', () => selectLook(Number(option.dataset.look))));
-document.querySelector('#previous-look').addEventListener('click', () => selectLook(pendingIndex - 1));
-document.querySelector('#next-look').addEventListener('click', () => selectLook(pendingIndex + 1));
-document.addEventListener('keydown', event => {
+const room = document.querySelector('.dressing-room');
+const jumpLook = typeof scrollSequence === 'function'
+  ? scrollSequence(document.querySelector('#wardrobe'), room, looks.length, selectLook)
+  : selectLook;
+options.forEach(option => option.addEventListener('click', () => jumpLook(Number(option.dataset.look))));
+document.querySelector('#previous-look').addEventListener('click', () => jumpLook((pendingIndex + looks.length - 1) % looks.length));
+document.querySelector('#next-look').addEventListener('click', () => jumpLook((pendingIndex + 1) % looks.length));
+room.addEventListener('keydown', event => {
   if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('input, textarea, select, [contenteditable=true]') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   // Move the focus with the selection when navigating the look buttons.
   const focusedOption = event.target.closest('[data-look]');
   const base = focusedOption ? Number(focusedOption.dataset.look) : pendingIndex;
   const next = (base + (event.key === 'ArrowRight' ? 1 : -1) + looks.length) % looks.length;
-  if (focusedOption) options[next].focus();
-  selectLook(next);
+  if (focusedOption) options[next].focus({preventScroll:true});
+  jumpLook(next);
 });
 
 async function openImage(type) {
@@ -106,10 +110,5 @@ dialog.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => { ++dialogRequest; });
-
-document.querySelectorAll('button[data-light]').forEach(button => button.addEventListener('click', () => {
-  document.body.dataset.light = button.dataset.light;
-  document.querySelectorAll('button[data-light]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-}));
 
 portrait.addEventListener('error', () => { status.textContent = '造型图片未加载，请选择另一套或刷新重试。'; });

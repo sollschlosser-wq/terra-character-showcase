@@ -32,7 +32,7 @@ vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), context);
 const read = expr => vm.runInContext(expr, context);
 
 (async () => {
-  const older = read('selectLook(0)');
+  const older = read('selectLook(2)');
   const newer = read('selectLook(5)');
   requests[1].onload(); await newer;
   assert.equal(read('current'), 5);

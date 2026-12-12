@@ -1,33 +1,35 @@
-"""Self-host Google Fonts subsets containing the site's actual characters."""
+"""Build local Source Han Sans CN subsets. Requires fonttools and brotli.
+Pass the directory containing Adobe's Regular.otf, Medium.otf and LICENSE.txt.
+"""
 from pathlib import Path
-import re
-import urllib.parse
-import urllib.request
+import shutil
+import sys
+from fontTools import subset
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'assets/fonts'
-OUT.mkdir(parents=True, exist_ok=True)
-source = ''.join((ROOT / name).read_text(encoding='utf-8') for name in
-                 ('index.html', 'world.js', 'wardrobe.html', 'wardrobe.js', 'scene-audio.js'))
-chars = ''.join(sorted(set(chr(i) for i in range(32, 127)) | set(re.findall(r'[\u3000-\u9fff\uff00-\uffef·—…“”‘’]', source))))
-headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'}
-def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45) as response:
-        return response.read()
-
+source = Path(sys.argv[1])
+root = Path(__file__).resolve().parent.parent
+out = root / 'assets/fonts'
+chars = ''.join((root / f).read_text(encoding='utf8') for f in
+                ['index.html','world.js','scene-audio.js','wardrobe.js'])
+chars += ''.join(chr(i) for i in range(32,127))
+shutil.copyfile(source / 'LICENSE.txt', out / 'source-han-sans-OFL.txt')
 css = []
-for family, alias, weight, filename in [('Noto Serif SC', 'Terra Serif', 500, 'serif-500'), ('Noto Sans SC', 'Terra Sans', 400, 'sans-400'), ('Noto Sans SC', 'Terra Sans', 500, 'sans-500')]:
-    query = urllib.parse.urlencode({'family': f'{family}:wght@{weight}', 'display': 'swap', 'text': chars})
-    remote_css = fetch('https://fonts.googleapis.com/css2?' + query).decode()
-    match = re.search(r'url\((https://[^)]+)\)\s+format\([\'"]?(woff2?|truetype)', remote_css)
-    if not match:
-        raise RuntimeError(f'No font URL found for {family} {weight}')
-    fmt = match[2]
-    name = f'{filename}.{dict(woff="woff", woff2="woff2", truetype="ttf")[fmt]}'
-    data = fetch(match[1])
-    (OUT / name).write_bytes(data)
-    css.append(f"@font-face{{font-family:'{alias}';font-style:normal;font-weight:{weight};font-display:swap;src:url('assets/fonts/{name}') format('{fmt}')}}")
-    print(f'{family} {weight}: {len(data)} bytes, {len(chars)} characters')
-for directory, family in [('notoserifsc', 'Noto Serif SC'), ('notosanssc', 'Noto Sans SC')]:
-    (OUT / f'{directory}-OFL.txt').write_bytes(fetch(f'https://raw.githubusercontent.com/google/fonts/main/ofl/{directory}/OFL.txt'))
-(ROOT / 'fonts.css').write_text('\n'.join(css) + '\n', encoding='utf-8')
+for style, weight in [('Regular',400),('Medium',500)]:
+    name = f'han-{weight}.woff2'
+    options = subset.Options()
+    font = subset.load_font(str(source / (style+'.otf')),options)
+    sub = subset.Subsetter(options)
+    sub.populate(text=chars)
+    sub.subset(font)
+    # Use a distinct internal family for the modified font.
+    for item in font['name'].names:
+        if item.nameID in (1,3,4,6,16):
+            label = 'TerraSans' if item.nameID in (1,16) else 'TerraSans-'+style
+            item.string = label.encode(item.getEncoding())
+    for key in ('FamilyName','FullName'):
+        setattr(font['CFF '].cff.topDictIndex[0],key,'TerraSans-'+style)
+    font['CFF '].cff.fontNames[0] = 'TerraSans-'+style
+    font.flavor = 'woff2'
+    font.save(out / name)
+    css.append(f"@font-face{{font-family:'Terra Sans';font-style:normal;font-weight:{weight};font-display:swap;src:url('assets/fonts/{name}') format('woff2')}}")
+(root/'fonts.css').write_text('\n'.join(css)+'\n',encoding='utf8')
