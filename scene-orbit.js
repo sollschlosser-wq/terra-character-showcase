@@ -3,7 +3,6 @@
   const viewer = document.querySelector('#scene-orbit');
   if (!viewer) return;
   const video = viewer.querySelector('video');
-  const slider = document.querySelector('#orbit-angle');
   const status = document.querySelector('#orbit-status');
   const left = document.querySelector('#orbit-left');
   const right = document.querySelector('#orbit-right');
@@ -35,9 +34,6 @@
     angle = normalize(value);
     hasInteracted ||= interacted;
     viewer.classList.toggle('has-interacted', hasInteracted);
-    const displayAngle = Math.min(359, Math.round(angle));
-    slider.value = String(displayAngle);
-    slider.setAttribute('aria-valuetext', `${displayAngle}度`);
     if (!failed) { load(); seek(); }
     message();
   }
@@ -57,7 +53,6 @@
   // Seek operations never enable sound or autoplay.
   video.muted = true;
   video.addEventListener('play', () => video.pause());
-  slider.addEventListener('input', () => setAngle(Number(slider.value)));
   left.addEventListener('click', () => setAngle(angle - 15));
   right.addEventListener('click', () => setAngle(angle + 15));
   reset.addEventListener('click', () => {
