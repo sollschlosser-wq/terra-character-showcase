@@ -8,19 +8,19 @@
   <link rel="stylesheet" href="fonts.css?v=inline-1">
   <link rel="stylesheet" href="world.css?v=atlas-2">
   <link rel="stylesheet" href="scene-audio.css?v=cinema-01">
-  <script src="scene-audio.js?v=cinema-01" defer></script>
+  <script src="scene-audio.js?v=score-2" defer></script>
   <script src="liquid.js?v=inline-1" defer></script>
   <script src="world.js?v=gaze-1" defer></script>
   <script src="scene-orbit.js?v=atlas-2" defer></script>
   <script src="wardrobe.js?v=inline-1" defer></script>
-  <link rel="stylesheet" href="badge.css?v=glance-hd-1">
-  <script type="module" src="gaze.js?v=eyes-2"></script>
+  <link rel="stylesheet" href="badge.css?v=eyes-4">
+  <script type="module" src="gaze.js?v=eyes-4"></script>
   <script type="module" src="badge.js?v=eyes-2"></script>
 </head>
-<body data-audio-scene="lake">
+<body data-audio-scene="dreamy">
   <a class="skip" href="#entry">跳到故事</a>
   <main>
-    <section class="world-cover is-portrait" id="cover" data-score-scene="lake" aria-label="借形 · 07号节点">
+    <section class="world-cover is-portrait" id="cover" data-score-scene="dreamy" aria-label="借形 · 07号节点">
       <div class="cover-media">
         <img class="cover-art" id="cover-art" src="assets/cover-eyes.webp" width="1920" height="1080" alt="钟澈面部特写，黑色短发，发梢泛绿" fetchpriority="high">
         <video id="gaze" class="cover-video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
@@ -31,10 +31,10 @@
         <button type="button" aria-label="钟澈工牌，拖动后松开回弹，点击翻面" aria-pressed="false"></button>
       </div>
     </section>
-    <section id="entry" aria-label="钟澈入场" data-score-scene="altar">
+    <section id="entry" aria-label="钟澈入场" data-score-scene="underearth">
         <video id="entrance" width="1920" height="1080" muted playsinline loop disablepictureinpicture preload="none" poster="assets/story/entrance.webp" src="assets/story/entrance.mp4" aria-label="钟澈穿过遗迹，走向母湖"></video>
     </section>
-    <section class="story-section" id="prologue" data-score-scene="altar" aria-labelledby="story-title">
+    <section class="story-section" id="prologue" data-score-scene="song" aria-labelledby="story-title">
       <div class="film-gallery" id="film">
       <div class="story-intro"><h2 id="story-title">墙后，传来心跳。</h2><p>一次管廊事故，异界组织接入了钟澈的肺循环。为了找回自己的身体，她追随一只尾尖发光的生灵，走进检修门背后的母湖。那里沉睡着的，正是支撑这座城市的秘密。</p></div>
         <div class="frame-stage"><button class="film-zoom" type="button" data-image="assets/story/scene-01-corridor.webp" data-title="07号管廊" aria-label="放大查看07号管廊"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
@@ -127,7 +127,7 @@
     </section>
   </main>
   <footer class="world-footer"><a class="brand" href="#cover">TERRA</a><p>借形 · 07号节点</p><a href="#cover">回到顶部</a></footer>
-  <details class="sound-menu"><summary aria-label="音乐设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span class="sr-only">音乐设置</span></summary><aside class="sound-dock" aria-label="场景配乐"><button type="button" id="audio-toggle" aria-pressed="false">开启声音</button><div><label class="sr-only" for="score-mode">选择场景配乐</label><select id="score-mode"><option value="auto">跟随场景</option><option value="lake">母湖 · 潮汐微光</option><option value="altar">石坛 · 地脉之下</option><option value="temple">神殿 · 林间回声</option><option value="wardrobe">衣橱 · 表界私语</option><option value="song">角色曲 · Stay Where the Light Is</option></select><span id="score-status" role="status">声音关闭 · 母湖 · 潮汐微光</span></div></aside></details>
+  <details class="sound-menu"><summary aria-label="音乐设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span class="sr-only">音乐设置</span></summary><aside class="sound-dock" aria-label="场景配乐"><button type="button" id="audio-toggle" aria-pressed="false">开启声音</button><div><label class="sr-only" for="score-mode">选择场景配乐</label><select id="score-mode"><option value="auto">跟随场景</option><option value="dreamy">Dreamy</option><option value="underearth">Underearth</option><option value="lake">母湖 · 潮汐微光</option><option value="altar">石坛 · 地脉之下</option><option value="temple">神殿 · 林间回声</option><option value="wardrobe">衣橱 · 表界私语</option><option value="song">角色曲 · Stay Where the Light Is</option></select><span id="score-status" role="status">Dreamy</span></div></aside></details>
   <audio id="scene-audio-a" loop preload="none"></audio><audio id="scene-audio-b" loop preload="none"></audio>
   <dialog id="lightbox" aria-labelledby="lightbox-title"><div><h2 id="lightbox-title">设定档案</h2><button type="button" id="close-lightbox" autofocus>关闭 ×</button></div><img alt=""></dialog>
   <dialog class="image-dialog" id="image-dialog" aria-labelledby="dialog-title">

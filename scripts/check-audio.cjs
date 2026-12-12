@@ -18,7 +18,7 @@ class Player extends Control {
 const toggle=new Control(),select=new Control(),status=new Control();
 const players=[new Player(),new Player()],video=new Player(),documentEvents={};
 const elements={'#audio-toggle':toggle,'#score-mode':select,'#score-status':status,'#scene-audio-a':players[0],'#scene-audio-b':players[1]};
-const document={body:{dataset:{audioScene:'lake'}},querySelector:key=>elements[key],querySelectorAll:()=>[video],addEventListener:(key,fn)=>documentEvents[key]=fn};
+const document={body:{dataset:{audioScene:'dreamy'}},querySelector:key=>elements[key],querySelectorAll:()=>[video],addEventListener:(key,fn)=>documentEvents[key]=fn};
 let id=0;
 const frames=new Map();
 const ctx=vm.createContext({document,performance:{now:()=>1000},requestAnimationFrame:fn=>{frames.set(++id,fn);return id;},cancelAnimationFrame:key=>frames.delete(key),addEventListener:()=>{}});
@@ -28,10 +28,17 @@ function frame(time){const callbacks=[...frames.values()];frames.clear();callbac
 const changeScene=key=>documentEvents['terra:scene']({detail:key});
 
 (async()=>{
-  assert.equal(players.reduce((n,p)=>n+p.calls,0),0);
+  await tick();frame(2000);
+  for (const [key,pattern] of [['dreamy',/Dreamy/],['underearth',/Underearth/],['song',/stay-where/]]) {
+    changeScene(key);await tick();frame(2000);
+    assert.match(players.find(p=>!p.paused).src,pattern);
+  }
+  console.log('PASS: Dreamy, Underearth and Stay Where the Light Is');
+  toggle.fire('click');
+  const beforeMute=players.reduce((n,p)=>n+p.calls,0);
   changeScene('temple');select.value='altar';select.fire('change');
-  assert.ok(players.every(p=>p.paused));assert.equal(players.reduce((n,p)=>n+p.calls,0),0);
-  console.log('PASS: visits, scene changes and choosing tracks never enable audio');
+  assert.ok(players.every(p=>p.paused));assert.equal(players.reduce((n,p)=>n+p.calls,0),beforeMute);
+  console.log('PASS: manual mute survives scene changes and track selection');
 
   toggle.fire('click');await tick();frame(980);frame(2000);
   assert.equal(players.filter(p=>!p.paused).length,1);assert.match(status.textContent,/手动选曲.*石坛/);

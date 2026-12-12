@@ -23,5 +23,5 @@
 .world-cover #gaze {
   pointer-events:none;
   transition:opacity .28s ease;
-  transform:translateY(var(--glance-y,0px)) scale(1.014);
+  transform:translateY(var(--glance-y,0px)) scale(1.05);
 }

@@ -75,7 +75,9 @@ function follow(event) {
   // never a forced rotation of the pupils.
   const amount = Math.max(0, (Math.abs(x) - .08) / .92);
   target = center + (x < 0 ? -9 : 9) * amount;
-  targetLift = y * Math.min(4, rect.height * .005);
+  // Ease out of a small vertical dead zone, keeping the original horizontal frames.
+  const vertical = Math.max(0, (Math.abs(y) - .06) / .94);
+  targetLift = Math.sign(y) * vertical * Math.min(22, rect.height * .022);
   wake();
 }
 

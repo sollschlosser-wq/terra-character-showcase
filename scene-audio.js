@@ -1,5 +1,7 @@
 (() => {
   const tracks = {
+    dreamy: { title: 'Dreamy', src: 'assets/scores/Dreamy.mp3', volume: .32 },
+    underearth: { title: 'Underearth', src: 'assets/scores/Underearth.mp3', volume: .32 },
     lake: { title: '母湖 · 潮汐微光', src: 'assets/scores/lake.mp3', volume: .72 },
     altar: { title: '石坛 · 地脉之下', src: 'assets/scores/altar.mp3', volume: .72 },
     temple: { title: '神殿 · 林间回声', src: 'assets/scores/temple.mp3', volume: .72 },
@@ -13,6 +15,10 @@
   if (!toggle || !select || !status || players.some(player => !player)) return;
   let scene = document.body.dataset.audioScene || 'lake';
   let enabled = false;
+  let waitingForGesture = false;
+  let suspended = false;
+  const reels = [...document.querySelectorAll('video')].filter(v => v.id === 'dance-video' || v.id === 'change-video');
+  const reelPlaying = () => reels.some(v => !v.paused && !v.ended);
   let revision = 0;
   let fadeFrame = 0;
   let selectedTrack = '';
@@ -26,6 +32,8 @@
     status.textContent = message || `${enabled ? (select.value === 'auto' ? '随场景' : '手动选曲') : '声音关闭'} · ${currentTrack().title}`;
   }
   function stop(message) {
+    waitingForGesture = false;
+    suspended = false;
     enabled = false;
     ++revision;
     cancelAnimationFrame(fadeFrame);
@@ -36,7 +44,7 @@
   }
   async function changeTrack() {
     const key = keyForScene();
-    if (!enabled) { update(); return; }
+    if (!enabled || suspended) { update(); return; }
     if ((selectedTrack === key && !loadingTrack) || loadingTrack === key) { update(); return; }
     const request = ++revision;
     cancelAnimationFrame(fadeFrame);
@@ -46,7 +54,7 @@
     const incoming = players.find(player => player !== outgoing) || players[0];
     incoming.pause();
     incoming.dataset.request = String(request);
-    incoming.volume = 0;
+    incoming.volume = outgoing ? 0 : .01;
     incoming.src = currentTrack().src;
     incoming.loop = true;
     incoming.load();
@@ -72,12 +80,17 @@
         else { if (outgoing) outgoing.pause(); update(); }
       };
       fadeFrame = requestAnimationFrame(fade);
-    } catch {
-      if (request === revision) stop('配乐未能播放，请点击开启声音重试');
+    } catch (error) {
+      if (request !== revision) return;
+      stop('配乐未能播放，请点击开启声音重试');
+      waitingForGesture = error.name === 'NotAllowedError';
+      if (waitingForGesture) update('点击页面开启配乐');
     }
   }
   toggle.addEventListener('click', () => {
     if (enabled) { stop(); return; }
+    waitingForGesture = false;
+    suspended = false;
     document.querySelectorAll('video').forEach(video => { if (!video.muted) video.pause(); });
     enabled = true;
     changeTrack();
@@ -88,14 +101,61 @@
     scene = event.detail;
     if (select.value === 'auto') changeTrack();
   });
-  // Only the dedicated sound button enables audio. Scrolls and ordinary clicks stay silent.
-  document.querySelectorAll('video').forEach(video => video.addEventListener('play', () => { if (!video.muted) stop('视频播放中 · 场景配乐已关闭'); }));
+  // Some browsers defer audible playback until a trusted gesture.
+  function unlock(event) {
+    if (!waitingForGesture || document.hidden || reelPlaying() ||
+        event.target.closest('.sound-menu, video, audio')) return;
+    waitingForGesture = false;
+    enabled = true;
+    changeTrack();
+  }
+  document.addEventListener('click', unlock);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') unlock(event);
+  });
+  document.querySelectorAll('video').forEach(video => {
+    if (!reels.includes(video)) {
+      video.addEventListener('play', () => { if (!video.muted) stop(); });
+      return;
+    }
+    video.addEventListener('play', () => {
+      if (!enabled || suspended) return;
+      suspended = true;
+      ++revision;
+      cancelAnimationFrame(fadeFrame);
+      players.forEach(player => player.pause());
+      loadingTrack = '';
+      update('视频播放中 · 配乐暂停');
+    });
+    video.addEventListener('pause', async () => {
+      if (!suspended || !enabled || document.hidden || reelPlaying()) return;
+      suspended = false;
+      const key = keyForScene();
+      const player = players.find(p => p.getAttribute('src') === currentTrack().src);
+      if (key !== selectedTrack || !player) {
+        selectedTrack = '';
+        changeTrack();
+        return;
+      }
+      const request = ++revision;
+      player.dataset.request = String(request);
+      player.volume = tracks[key].volume;
+      try {
+        await player.play();
+        if (request === revision) update();
+      } catch {
+        if (request === revision) stop('配乐暂停，点击开启声音继续');
+      }
+    });
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden && enabled) stop(); });
   addEventListener('pagehide', () => stop());
   players.forEach(player => player.addEventListener('error', () => {
     if (enabled && player.dataset.request === String(revision)) stop('配乐暂未加载，点击开启声音重试');
   }));
-  // Never persist or restore the enabled state between page visits.
+  // Start with the current chapter. Respect a manual stop for this visit.
   players.forEach(player => { player.autoplay = false; player.pause(); player.volume = 0; });
-  update();
+  enabled = !document.hidden;
+  if (enabled) changeTrack();
+  else update();
 })();
