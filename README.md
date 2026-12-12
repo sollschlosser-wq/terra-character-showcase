@@ -4,7 +4,7 @@
 
 ## 页面结构
 
-首页采用暖墨黑、象牙白与暗酒红，思源宋体标题、思源黑体正文均自托管。全幅人物特写 → 简介与四幅切换画面 → 可拖拽的场景环绕视频 → 人物小传 → 衣橱与练舞影像。设定档案默认折叠，周边在页尾展示。
+首页采用暖墨黑、象牙白与暗酒红，思源宋体标题、思源黑体正文均自托管。全幅人物特写 → 钟澈入场视频（静音循环） → 简介与四幅切换画面 → 可拖拽的场景环绕视频 → 人物小传 → 衣橱与练舞影像。设定档案默认折叠，周边在页尾展示。
 
 场景区域使用用户提供的转台视频，通过横向拖拽、角度滑条和方向按钮切换已有视角，不自动播放或发声。保留世界片段与《地心失落生态探险》的独立试玩链接。周边实物图放在页尾，点击可放大。减少动态效果时停止首屏视频。
 
@@ -74,7 +74,7 @@ node scripts/check-wardrobe.cjs wardrobe.js
 
 字体：Noto Serif SC / Noto Sans SC（SIL Open Font License 1.1），许可随 assets/fonts/ 提供。scripts/fetch-fonts.py 可按当前页面与脚本文字重新生成字形子集。
 
-第二幕的四幅画面使用 liquid.js 实现 WebGL 液态位移转场，灵感来自 [Liquid Distortion](https://tympanus.net/Development/LiquidDistortion/)。开启减少动态效果或 WebGL 不可用时直接切换。
+第三屏的四幅画面支持左键下一张、右键上一张，右下角可放大。画面使用 liquid.js 实现 WebGL 液态位移转场，灵感来自 [Liquid Distortion](https://tympanus.net/Development/LiquidDistortion/)。开启减少动态效果或 WebGL 不可用时直接切换。
 
 ## 场景与周边素材
 

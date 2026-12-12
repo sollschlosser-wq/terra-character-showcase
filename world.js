@@ -40,33 +40,18 @@ storyImage.addEventListener('keydown', event => {
   stepFrame(event.key === 'ArrowLeft' ? -1 : 1);
 });
 const entrance = document.querySelector('#entrance');
-const entranceTab = document.querySelector('#entrance-tab');
-let firstEntrance = true;
+let entranceVisible = false;
+function syncEntrance() {
+  if (entranceVisible && !document.hidden && !reducedMotion.matches) {
+    entrance.play().catch(() => {});
+  } else entrance.pause();
+}
 new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) entrance.pause();
-  if (firstEntrance && entry.intersectionRatio >= .5 && !entrance.hidden && !document.hidden) {
-    firstEntrance = false;
-    if (!reducedMotion.matches) entrance.play().catch(() => {});
-  }
-}, { threshold: [0, .5] }).observe(entrance);
-entrance.addEventListener('play', () => { firstEntrance = false; });
-entrance.addEventListener('volumechange', () => {
-  if (!entrance.paused && !entrance.muted) {
-    document.dispatchEvent(new CustomEvent('terra:entrance-sound'));
-  }
-});
-entranceTab.addEventListener('click', () => {
-  ++frameRevision;
-  firstEntrance = false;
-  storyImage.setAttribute('aria-busy','false');
-  zoomFrame.hidden = storyImage.hidden = true;
-  entrance.hidden = false;
-  entranceTab.setAttribute('aria-pressed','true');
-  frameButtons.forEach(item => item.setAttribute('aria-pressed','false'));
-  document.querySelector('#frame-caption').textContent = '钟澈入场';
-  entrance.currentTime = 0;
-  entrance.play().catch(() => {});
-});
+  entranceVisible = entry.intersectionRatio >= .25;
+  syncEntrance();
+}, { threshold: .25 }).observe(entrance);
+document.addEventListener('visibilitychange', syncEntrance);
+reducedMotion.addEventListener('change', syncEntrance);
 frameButtons.forEach(button => button.addEventListener('click', () => {
   requestedFrame = Number(button.dataset.frame);
   const frame = storyFrames[requestedFrame];
@@ -75,13 +60,7 @@ frameButtons.forEach(button => button.addEventListener('click', () => {
   const image = new Image();
   image.onload = () => {
     if (request !== frameRevision) return;
-    firstEntrance = false;
-    entrance.pause();
-    entrance.hidden = true;
-    entranceTab.setAttribute('aria-pressed','false');
-    const wasVisible = !storyImage.hidden;
-    zoomFrame.hidden = storyImage.hidden = false;
-    if (wasVisible && storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
+    if (storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
     storyArt.src = frame.src; storyArt.alt = frame.alt;
     zoomFrame.dataset.image = frame.src; zoomFrame.dataset.title = frame.title;
     zoomFrame.setAttribute('aria-label',`放大查看${frame.title}`);
