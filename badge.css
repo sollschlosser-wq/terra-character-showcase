@@ -15,8 +15,13 @@
 }
 .world-cover { min-height:0; height:100dvh }
 .world-cover .cover-shade { display:none }
-.world-cover .cover-art { object-position:50% 41% }
+.world-cover :is(.cover-art,.cover-video) { object-position:50% 41% }
 @media (min-aspect-ratio:1/1) {
   .world-cover .cover-media { left:-24% }
-  .world-cover .cover-art { object-position:50% 40% }
+  .world-cover :is(.cover-art,.cover-video) { object-position:50% 40% }
+}
+.world-cover #gaze {
+  pointer-events:none;
+  transition:opacity .28s ease;
+  transform:translateY(var(--glance-y,0px)) scale(1.014);
 }

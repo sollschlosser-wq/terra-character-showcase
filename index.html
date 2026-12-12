@@ -13,8 +13,8 @@
   <script src="world.js?v=gaze-1" defer></script>
   <script src="scene-orbit.js?v=atlas-2" defer></script>
   <script src="wardrobe.js?v=inline-1" defer></script>
-  <link rel="stylesheet" href="badge.css">
-  <script type="module" src="gaze.js"></script>
+  <link rel="stylesheet" href="badge.css?v=glance-2">
+  <script type="module" src="gaze.js?v=glance-2"></script>
   <script type="module" src="badge.js"></script>
 </head>
 <body data-audio-scene="lake">
@@ -23,7 +23,7 @@
     <section class="world-cover is-portrait" id="cover" data-score-scene="lake" aria-label="借形 · 07号节点">
       <div class="cover-media">
         <img class="cover-art" id="cover-art" src="assets/portrait.webp" width="1584" height="2816" alt="钟澈面部特写，黑色短发、幽绿发梢与暗红坠石" fetchpriority="high">
-        <canvas id="gaze" width="1030" height="440" aria-hidden="true"></canvas>
+        <video id="gaze" class="cover-video" muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
       </div>
       <div class="cover-shade" aria-hidden="true"></div>
       <div id="credential">
