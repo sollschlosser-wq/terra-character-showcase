@@ -6,11 +6,11 @@
   <meta name="description" content="《借形 · 07号节点》——一名巡检员，一只异界生灵，一座建立在活体之上的城市。">
   <title>借形 · 07号节点</title>
   <link rel="stylesheet" href="fonts.css?v=liquid-01">
-  <link rel="stylesheet" href="world.css?v=liquid-01">
+  <link rel="stylesheet" href="world.css?v=entry-1">
   <link rel="stylesheet" href="scene-audio.css?v=cinema-01">
-  <script src="scene-audio.js?v=cinema-01" defer></script>
+  <script src="scene-audio.js?v=entry-1" defer></script>
   <script src="liquid.js?v=liquid-01" defer></script>
-  <script src="world.js?v=liquid-01" defer></script>
+  <script src="world.js?v=entry-1" defer></script>
   <script src="scene-orbit.js?v=liquid-01" defer></script>
 </head>
 <body data-audio-scene="lake">
@@ -27,7 +27,10 @@
     </section>
     <section class="world-section story-section" id="prologue" data-score-scene="altar" aria-labelledby="story-title">
       <div class="story-intro"><h2 id="story-title">墙后，传来心跳。</h2><p>一次管廊事故，异界组织接入了钟澈的肺循环。为了找回自己的身体，她追随一只尾尖发光的生灵，走进检修门背后的母湖。那里沉睡着的，正是支撑这座城市的秘密。</p></div>
-      <div class="film-gallery" id="film"><button class="film-image" type="button" id="story-image" data-image="assets/story/scene-01-corridor.webp" data-title="07号管廊" aria-label="放大查看07号管廊"><img id="story-art" src="assets/story/scene-01-corridor.webp" width="1920" height="1080" loading="lazy" alt="地下管廊里，钟澈循着翠绿尾光走向暗处"></button><div class="film-controls"><div class="film-tabs" role="group" aria-label="故事画面"><button type="button" data-frame="0" aria-pressed="true">异响</button><button type="button" data-frame="1" aria-pressed="false">越界</button><button type="button" data-frame="2" aria-pressed="false">分离</button><button type="button" data-frame="3" aria-pressed="false">抉择</button></div><p id="frame-caption" role="status">07号管廊</p></div></div>
+      <div class="film-gallery" id="film">
+        <video id="entrance" width="1920" height="1080" muted playsinline controls preload="none" poster="assets/story/entrance.webp" src="assets/story/entrance.mp4" aria-label="钟澈穿过遗迹，走向母湖"></video>
+        <div class="frame-stage"><button hidden class="film-zoom" type="button" data-image="assets/story/scene-01-corridor.webp" data-title="07号管廊" aria-label="放大查看07号管廊"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg></button>
+        <button hidden class="film-image" type="button" id="story-image" aria-label="下一张场景图" title="左键下一张，右键上一张"><img id="story-art" src="assets/story/scene-01-corridor.webp" width="1920" height="1080" loading="lazy" alt="地下管廊里，钟澈循着翠绿尾光走向暗处"></button></div><div class="film-controls"><div class="film-tabs" role="group" aria-label="故事画面"><button type="button" id="entrance-tab" aria-pressed="true">入场</button><button type="button" data-frame="0" aria-pressed="false">异响</button><button type="button" data-frame="1" aria-pressed="false">越界</button><button type="button" data-frame="2" aria-pressed="false">分离</button><button type="button" data-frame="3" aria-pressed="false">抉择</button></div><p id="frame-caption" role="status">钟澈入场</p></div></div>
     </section>
     <section class="world-section atlas-section" id="atlas" aria-labelledby="atlas-title" data-score-scene="lake">
       <div class="section-heading"><h2 id="atlas-title">表里之间</h2><a class="text-link" href="https://sollschlosser-wq.github.io/subterranean-lost-ecology/" target="_blank" rel="noopener">试玩《地心失落生态探险》<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg><span class="sr-only">（新标签页）</span></a></div>

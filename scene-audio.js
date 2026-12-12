@@ -88,6 +88,7 @@
     scene = event.detail;
     if (select.value === 'auto') changeTrack();
   });
+  document.addEventListener('terra:entrance-sound', () => stop('视频播放中 · 场景配乐已关闭'));
   // Only the dedicated sound button enables audio. Scrolls and ordinary clicks stay silent.
   document.querySelectorAll('video').forEach(video => video.addEventListener('play', () => { if (!video.muted) stop('视频播放中 · 场景配乐已关闭'); }));
   document.addEventListener('visibilitychange', () => { if (document.hidden && enabled) stop(); });

@@ -24,22 +24,72 @@ const storyImage = document.querySelector('#story-image');
 const frameButtons = [...document.querySelectorAll('[data-frame]')];
 const transition = createLiquidTransition(storyImage, reducedMotion);
 let frameRevision = 0;
+let requestedFrame = 0;
+const zoomFrame = document.querySelector('.film-zoom');
+function stepFrame(delta) {
+  frameButtons[(requestedFrame + delta + frameButtons.length) % frameButtons.length].click();
+}
+storyImage.addEventListener('click', () => stepFrame(1));
+storyImage.addEventListener('contextmenu', event => {
+  event.preventDefault();
+  stepFrame(-1);
+});
+storyImage.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepFrame(event.key === 'ArrowLeft' ? -1 : 1);
+});
+const entrance = document.querySelector('#entrance');
+const entranceTab = document.querySelector('#entrance-tab');
+let firstEntrance = true;
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) entrance.pause();
+  if (firstEntrance && entry.intersectionRatio >= .5 && !entrance.hidden && !document.hidden) {
+    firstEntrance = false;
+    if (!reducedMotion.matches) entrance.play().catch(() => {});
+  }
+}, { threshold: [0, .5] }).observe(entrance);
+entrance.addEventListener('play', () => { firstEntrance = false; });
+entrance.addEventListener('volumechange', () => {
+  if (!entrance.paused && !entrance.muted) {
+    document.dispatchEvent(new CustomEvent('terra:entrance-sound'));
+  }
+});
+entranceTab.addEventListener('click', () => {
+  ++frameRevision;
+  firstEntrance = false;
+  storyImage.setAttribute('aria-busy','false');
+  zoomFrame.hidden = storyImage.hidden = true;
+  entrance.hidden = false;
+  entranceTab.setAttribute('aria-pressed','true');
+  frameButtons.forEach(item => item.setAttribute('aria-pressed','false'));
+  document.querySelector('#frame-caption').textContent = '钟澈入场';
+  entrance.currentTime = 0;
+  entrance.play().catch(() => {});
+});
 frameButtons.forEach(button => button.addEventListener('click', () => {
-  const frame = storyFrames[Number(button.dataset.frame)];
+  requestedFrame = Number(button.dataset.frame);
+  const frame = storyFrames[requestedFrame];
   const request = ++frameRevision;
   storyImage.setAttribute('aria-busy','true');
   const image = new Image();
   image.onload = () => {
     if (request !== frameRevision) return;
-    if (storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
+    firstEntrance = false;
+    entrance.pause();
+    entrance.hidden = true;
+    entranceTab.setAttribute('aria-pressed','false');
+    const wasVisible = !storyImage.hidden;
+    zoomFrame.hidden = storyImage.hidden = false;
+    if (wasVisible && storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
     storyArt.src = frame.src; storyArt.alt = frame.alt;
-    storyImage.dataset.image = frame.src; storyImage.dataset.title = frame.title;
-    storyImage.setAttribute('aria-label',`放大查看${frame.title}`);
+    zoomFrame.dataset.image = frame.src; zoomFrame.dataset.title = frame.title;
+    zoomFrame.setAttribute('aria-label',`放大查看${frame.title}`);
     storyImage.setAttribute('aria-busy','false');
     document.querySelector('#frame-caption').textContent = frame.title;
     frameButtons.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
   };
-  image.onerror = () => { if (request === frameRevision) { storyImage.setAttribute('aria-busy','false'); document.querySelector('#frame-caption').textContent = '画面未加载，请再次选择'; } };
+  image.onerror = () => { if (request === frameRevision) { requestedFrame = frameButtons.findIndex(item => item.getAttribute('aria-pressed') === 'true'); storyImage.setAttribute('aria-busy','false'); document.querySelector('#frame-caption').textContent = '画面未加载，请再次选择'; } };
   image.src = frame.src;
 }));
 
