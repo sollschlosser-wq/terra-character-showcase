@@ -22,6 +22,7 @@ const storyFrames = [
 const storyArt = document.querySelector('#story-art');
 const storyImage = document.querySelector('#story-image');
 const frameButtons = [...document.querySelectorAll('[data-frame]')];
+const transition = createLiquidTransition(storyImage, reducedMotion);
 let frameRevision = 0;
 frameButtons.forEach(button => button.addEventListener('click', () => {
   const frame = storyFrames[Number(button.dataset.frame)];
@@ -30,6 +31,7 @@ frameButtons.forEach(button => button.addEventListener('click', () => {
   const image = new Image();
   image.onload = () => {
     if (request !== frameRevision) return;
+    if (storyArt.getAttribute('src') !== frame.src) transition(storyArt, image);
     storyArt.src = frame.src; storyArt.alt = frame.alt;
     storyImage.dataset.image = frame.src; storyImage.dataset.title = frame.title;
     storyImage.setAttribute('aria-label',`放大查看${frame.title}`);
@@ -47,7 +49,7 @@ const places = {
   temple: { kicker: 'THE DEEP ARCHIPELAGO', title: '薄雾深处，还有群岛。', copy: '藤蔓巨柱与伞菌林的深处，更多浮岛仍被编号锁链钉死。解开07号锁，只是开始。', law: '既不能继续囚禁活体，也不能放任街区暴露；只能逐区寻找替代方案。', image: 'assets/world/temple.webp', alt: '远古藤蔓巨柱神殿与荧光菌林的场景概念图' }
 };
 let selectedPlace = 'lake';
-const atlasArt = document.querySelector('#atlas-art');
+
 function emitScene(scene) { document.dispatchEvent(new CustomEvent('terra:scene', { detail: scene })); }
 function choosePlace(key) {
   const place = places[key];
@@ -59,24 +61,10 @@ function choosePlace(key) {
   document.querySelector('#place-title').style.whiteSpace = 'pre-line';
   document.querySelector('#place-copy').textContent = place.copy;
 
-  atlasArt.src = place.image;
-  atlasArt.alt = place.alt;
   emitScene(key);
-  document.dispatchEvent(new CustomEvent('terra:place', { detail: key }));
+
 }
 document.querySelectorAll('[data-place]').forEach(button => button.addEventListener('click', () => choosePlace(button.dataset.place)));
-
-let anchorsVisible = false;
-const anchorToggle = document.querySelector('#toggle-anchors');
-const atlasModeLabel = document.querySelector('#atlas-mode-label');
-if (anchorToggle) {
-  anchorToggle.addEventListener('click', () => {
-    anchorsVisible = !anchorsVisible;
-    anchorToggle.setAttribute('aria-pressed', String(anchorsVisible));
-    if (atlasModeLabel) atlasModeLabel.textContent = anchorsVisible ? 'NODE-07 表里叠置压制视角 · 锚锁已显示' : '里界生态视角 · 非比例示意';
-    document.dispatchEvent(new CustomEvent('terra:anchors', { detail: anchorsVisible }));
-  });
-}
 
 // The chapter crossing the reading line determines automatic music. Merely scrolling never starts audio.
 const scoredSections = [...document.querySelectorAll('[data-score-scene]')];
@@ -94,17 +82,6 @@ function queueScene() {
 addEventListener('scroll', queueScene, { passive: true });
 addEventListener('resize', queueScene, { passive: true });
 sceneAtReadingLine();
-
-// Three.js loads only near the map, and every location remains available without WebGL.
-const stage = document.querySelector('#atlas-stage');
-const mapLoader = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.isIntersecting)) return;
-  mapLoader.disconnect();
-  import('./world-map.js?v=world-02').then(module => module.createWorldMap(stage, selectedPlace)).catch(() => {
-    document.querySelector('#atlas-fallback').textContent = '三维导览暂未开启，仍可选择地标阅读。';
-  });
-}, { rootMargin: '350px' });
-mapLoader.observe(stage);
 
 const lightbox = document.querySelector('#lightbox');
 const largeImage = lightbox.querySelector('img');

@@ -5,11 +5,13 @@
   <meta name="theme-color" content="#171413">
   <meta name="description" content="《借形 · 07号节点》——一名巡检员，一只异界生灵，一座建立在活体之上的城市。">
   <title>借形 · 07号节点</title>
-  <link rel="stylesheet" href="fonts.css?v=cinema-01">
-  <link rel="stylesheet" href="world.css?v=cinema-01">
+  <link rel="stylesheet" href="fonts.css?v=liquid-01">
+  <link rel="stylesheet" href="world.css?v=liquid-01">
   <link rel="stylesheet" href="scene-audio.css?v=cinema-01">
   <script src="scene-audio.js?v=cinema-01" defer></script>
-  <script src="world.js?v=cinema-01" defer></script>
+  <script src="liquid.js?v=liquid-01" defer></script>
+  <script src="world.js?v=liquid-01" defer></script>
+  <script src="scene-orbit.js?v=liquid-01" defer></script>
 </head>
 <body data-audio-scene="lake">
   <a class="skip" href="#prologue">跳到故事</a>
@@ -30,20 +32,15 @@
     <section class="world-section atlas-section" id="atlas" aria-labelledby="atlas-title" data-score-scene="lake">
       <div class="section-heading"><h2 id="atlas-title">表里之间</h2><a class="text-link" href="https://sollschlosser-wq.github.io/subterranean-lost-ecology/" target="_blank" rel="noopener">试玩《地心失落生态探险》<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg><span class="sr-only">（新标签页）</span></a></div>
       <div class="atlas-layout">
-        <div class="atlas-stage" id="atlas-stage">
-          <img id="atlas-art" src="assets/world/mother-lake.webp" width="1920" height="1080" loading="lazy" alt="幽光母湖与浮空石岛">
-          <div class="atlas-shade" aria-hidden="true"></div>
-          <div id="atlas-canvas" aria-hidden="true"></div>
-          <p class="atlas-fallback" id="atlas-fallback">三维场景载入中</p>
-          <div class="atlas-tools" role="group" aria-label="三维导览控制">
-            <button type="button" data-turn="-1" aria-label="向左旋转浮岛"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-            <button type="button" data-turn="1" aria-label="向右旋转浮岛"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
-            <button type="button" id="toggle-anchors" aria-pressed="false">锚锁图层</button>
-            <button type="button" id="reset-atlas">复位</button>
+        <div class="orbit-block">
+          <div class="orbit-viewer" id="scene-orbit" role="region" aria-label="母湖场景，横向拖动旋转视角">
+            <video id="orbit-video" muted playsinline preload="none" poster="assets/merch/scene-poster.webp" data-src="assets/merch/scene-orbit.mp4" disablepictureinpicture aria-hidden="true"></video>
+            <p class="orbit-status" id="orbit-status" role="status">左右拖动，环绕观看</p>
           </div>
+          <div class="orbit-controls"><button type="button" id="orbit-left" aria-label="向左旋转场景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><label class="sr-only" for="orbit-angle">场景观看角度</label><input id="orbit-angle" type="range" min="0" max="359" step="1" value="0" aria-valuetext="0度"><button type="button" id="orbit-right" aria-label="向右旋转场景"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button><button type="button" id="orbit-reset">复位</button></div>
         </div>
         <div class="atlas-guide">
-          <div class="place-options" role="group" aria-label="选择探索地点">
+          <div class="place-options" role="group" aria-label="世界片段">
             <button type="button" data-place="lake" aria-pressed="true">母湖</button>
             <button type="button" data-place="altar" aria-pressed="false">石坛</button>
             <button type="button" data-place="temple" aria-pressed="false">神殿</button>
@@ -51,6 +48,7 @@
           <article class="place-description" aria-live="polite" aria-atomic="true">
             <h3 id="place-title">城市之下，另一种呼吸。</h3><p id="place-copy">现代管廊的背面，叠置着母湖的支流。人类与里界生灵共享同一座坐标，却无法独自离开各自的生境。</p>
           </article>
+          <button class="scene-design-link text-link" type="button" data-image="assets/merch/scene-design.webp" data-title="母湖 · 场景装置设定">查看场景设定</button>
         </div>
       </div>
     </section>
@@ -63,7 +61,14 @@
       <details class="design-archive" id="design-archive"><summary>造型与器物</summary><div class="archive-grid"><button type="button" data-image="assets/views.webp" data-title="钟澈 · 造型设定"><img src="assets/views.webp" loading="lazy" alt="钟澈正背视图与面部设定"><span>钟澈</span></button><button type="button" data-image="assets/staff.webp" data-title="黑曜赤瞳寻脉杖"><img src="assets/staff.webp" loading="lazy" alt="黑曜赤瞳寻脉杖及暗红环核"><span>寻脉杖</span></button></div></details>
     </section>
     <section class="beyond-section" id="wardrobe" data-score-scene="wardrobe" aria-labelledby="wardrobe-title"><div class="world-section beyond-grid"><div><h2 id="wardrobe-title">她的另一面</h2><p>换衣服、听歌、练舞。<br>事故之前，她也有自己的普通日常。</p><a class="text-link" href="wardrobe.html">进入衣橱 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><details class="dance-archive" id="dance"><summary>练舞影像</summary><video id="dance-video" controls playsinline preload="none" aria-label="钟澈练舞影像"><source src="assets/zhongche-dance.mp4" type="video/mp4"></video></details></div><a class="wardrobe-preview" href="wardrobe.html" aria-label="进入钟澈的衣橱"><img src="assets/wardrobe/look-03-full.webp" width="1000" height="1778" loading="lazy" alt="钟澈的黑裙造型"></a></div></section>
-    <section class="world-section merch-section" id="merch" data-score-scene="temple"><details><summary>带走一片双界</summary><div class="merch-grid"><article><h3>表界</h3><p>冷银细链、双面巡检工牌、封存贴纸。</p></article><article><h3>里界</h3><p>滴哩哩夜光挂件、暗红披肩、母湖菌灯。</p></article><article><h3>交界</h3><p>温变明信片、穿搭拍立得、红核书签。</p></article></div></details></section>
+    <section class="world-section merch-section" id="merch" data-score-scene="temple" aria-labelledby="merch-title">
+      <div class="section-heading"><h2 id="merch-title">带走一片双界</h2></div>
+      <div class="merch-collection">
+        <figure class="merch-feature"><button type="button" data-image="assets/merch/sculpture.webp" data-title="母湖微境 · 摆件" aria-label="放大查看母湖微境摆件"><img src="assets/merch/sculpture.webp" width="2000" height="1125" loading="lazy" alt="浮岛环轨、母湖玻璃球与植被水滴三款微景观摆件"></button><figcaption>母湖微境<span>摆件</span></figcaption></figure>
+        <figure><button type="button" data-image="assets/merch/necklace.webp" data-title="赤瞳 · 项链" aria-label="放大查看赤瞳项链"><img src="assets/merch/necklace.webp" width="2000" height="1125" loading="lazy" alt="银色星芒与弯月围绕暗红宝石的项链"></button><figcaption>赤瞳<span>项链</span></figcaption></figure>
+        <figure><button type="button" data-image="assets/merch/keychain.webp" data-title="滴哩哩 · 钥匙扣" aria-label="放大查看滴哩哩钥匙扣"><img src="assets/merch/keychain.webp" width="2000" height="1125" loading="lazy" alt="圆形透明钥匙扣内，滴哩哩蜷伏在翠绿尾光旁"></button><figcaption>随行的滴哩哩<span>钥匙扣</span></figcaption></figure>
+      </div>
+    </section>
   </main>
   <footer class="world-footer"><a class="brand" href="#cover">TERRA</a><p>借形 · 07号节点</p><a href="#cover">回到顶部</a></footer>
   <details class="sound-menu"><summary aria-label="音乐设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span class="sr-only">音乐设置</span></summary><aside class="sound-dock" aria-label="场景配乐"><button type="button" id="audio-toggle" aria-pressed="false">开启声音</button><div><label class="sr-only" for="score-mode">选择场景配乐</label><select id="score-mode"><option value="auto">跟随场景</option><option value="lake">母湖 · 潮汐微光</option><option value="altar">石坛 · 地脉之下</option><option value="temple">神殿 · 林间回声</option><option value="wardrobe">衣橱 · 表界私语</option><option value="song">角色曲 · Stay Where the Light Is</option></select><span id="score-status" role="status">声音关闭 · 母湖 · 潮汐微光</span></div></aside></details>

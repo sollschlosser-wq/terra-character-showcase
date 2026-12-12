@@ -4,17 +4,18 @@
 
 ## 页面结构
 
-首页采用暖墨黑、象牙白与暗酒红，思源宋体标题、思源黑体正文均自托管。全幅人物特写 → 简介与四幅切换画面 → 三维双界地图 → 人物小传 → 衣橱与练舞影像。周边与设定档案默认折叠。
+首页采用暖墨黑、象牙白与暗酒红，思源宋体标题、思源黑体正文均自托管。全幅人物特写 → 简介与四幅切换画面 → 可拖拽的场景环绕视频 → 人物小传 → 衣橱与练舞影像。设定档案默认折叠，周边在页尾展示。
 
-地图保留旋转、地点选择和锚锁图层，并提供《地心失落生态探险》的独立试玩链接；网页不预载小游戏。WebGL 不可用时保留静态导览，减少动态效果时停止首屏视频。
+场景区域使用用户提供的转台视频，通过横向拖拽、角度滑条和方向按钮切换已有视角，不自动播放或发声。保留世界片段与《地心失落生态探险》的独立试玩链接。周边实物图放在页尾，点击可放大。减少动态效果时停止首屏视频。
 
 ## 文件
 
 | 文件 | 用途 |
 | --- | --- |
 | index.html / world.css | 世界首页与响应式排版 |
-| world.js | 故事画面切换、地点内容、设定图弹层与 Three.js 按需加载 |
-| world-map.js | 浮岛与石坛的 Three.js 示意模型、旋转、地标选择与离屏暂停 |
+| world.js | 故事画面切换、地点内容与设定图弹层 |
+| scene-orbit.js | 转台视频按需载入、拖拽定位与键盘角度控制 |
+| world-map.js | 原版示意模型，保留源文件，当前页面不再加载 |
 | scene-audio.js / scene-audio.css | 首页和衣帽间共用的场景选曲与双播放器淡入淡出 |
 | wardrobe.html / wardrobe.css / wardrobe.js | 六套完整造型切换与设定图查看 |
 | scripts/compose-scores.py | 四段原创环境配乐草稿的生成源代码，需要 numpy 与 ffmpeg |
@@ -72,3 +73,9 @@ node scripts/check-wardrobe.cjs wardrobe.js
 参考：[Scrolltide Hushfall](https://www.scrolltide.co/templates/hushfall)、[Three.js 官方文档](https://threejs.org/docs/)。
 
 字体：Noto Serif SC / Noto Sans SC（SIL Open Font License 1.1），许可随 assets/fonts/ 提供。scripts/fetch-fonts.py 可按当前页面与脚本文字重新生成字形子集。
+
+第二幕的四幅画面使用 liquid.js 实现 WebGL 液态位移转场，灵感来自 [Liquid Distortion](https://tympanus.net/Development/LiquidDistortion/)。开启减少动态效果或 WebGL 不可用时直接切换。
+
+## 场景与周边素材
+
+新素材来自用户提供的 `06_周边设计` 文件夹：场景图、场景360度.mp4、摆件、项链、钥匙扣。三张周边图以 WebP 完整构图展示，场景图按需放大。视频为5.2秒、25fps的转台环绕画面，不是球面全景视频；不支持改变素材已有的上下视角。为反向拖拽定位，将视频转为1280×720的逐帧关键帧版本并移除音轨，保存于 assets/merch/scene-orbit.mp4；首帧作为静态后备图。原始文件未修改。
